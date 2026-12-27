@@ -1,98 +1,53 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portal E-Learning SMK | Keahlian DKV</title>
-        <link rel="stylesheet" href="assets/css/landing.css">
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portal Belajar DKV 2026/2027</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{color-scheme:light;--bg:#eef0f7;--fg:#14123a;--mut:#55536f;--card:#fff}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#100e26;--fg:#f1f0ff;--mut:#b6b3d6;--card:#1c1940}}
+body{font-family:'Bricolage Grotesque',system-ui,sans-serif;background:var(--bg);color:var(--fg);min-height:100vh;line-height:1.5}
+.wrap{max-width:980px;margin:auto;padding:0 18px}
+header{background:#2b22c9;color:#fff;padding:28px 0 110px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:.9rem}
+.dots{display:flex}.dots i{width:28px;height:28px;border-radius:50%;margin-right:-9px;mix-blend-mode:screen}
+.dots i:nth-child(1){background:#00aeef}.dots i:nth-child(2){background:#ec008c}.dots i:nth-child(3){background:#ffdd00}
+h1{font-size:clamp(2.4rem,9vw,5rem);line-height:.98;font-weight:800;letter-spacing:-.02em;margin:48px 0 16px}
+header p{max-width:34rem;font-size:1.05rem;opacity:.92}
+main{margin-top:-70px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
+.card{display:flex;flex-direction:column;background:var(--card);color:inherit;text-decoration:none;border-radius:18px;overflow:hidden;box-shadow:0 14px 34px #14123a26;transition:transform .2s}
+.card:hover{transform:translateY(-5px)}.card:focus-visible{outline:4px solid #00aeef;outline-offset:3px}
+.sw{height:150px;padding:18px 22px;display:flex;align-items:flex-end;justify-content:space-between;font-weight:800;font-size:2.6rem;line-height:1}
+.ganjil .sw{background:#ffdd00;color:#14123a}.genap .sw{background:#ec008c;color:#fff}
+.sw small{font-size:.9rem;font-weight:500;text-align:right}
+.body{padding:22px;display:flex;flex-direction:column;gap:16px;flex:1}
+ul{list-style:none;flex:1}li{padding:8px 0;border-bottom:1px solid #8883;color:var(--mut)}
+.btn{background:var(--fg);color:var(--card);text-align:center;padding:14px;border-radius:10px;font-weight:800}
+.badge{display:none;align-self:flex-start;background:#00aeef;color:#08122b;font-size:.8rem;font-weight:800;padding:4px 12px;border-radius:99px}
+footer{text-align:center;color:var(--mut);font-size:.85rem;padding:36px 18px}
+@media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+</style>
 </head>
 <body>
-
-    <!-- Navigasi Atas -->
-    <nav class="navbar">
-        <div class="navbar-brand">
-            <div class="logo-icon">E</div>
-            <h1>Portal E-Learning</h1>
-        </div>
-        <div class="navbar-meta">
-            FARIDZOEL MOSSAL, S.T., Gr. | 2026/2027
-        </div>
-    </nav>
-
-    <!-- Hero Banner -->
-    <header class="hero">
-        <div class="hero-content">
-            <h2>Program Keahlian Desain Komunikasi Visual</h2>
-            <p>Akses terpadu materi pembelajaran, panduan praktikum lab, dan evaluasi berbasis web untuk mewujudkan lulusan vokasi yang kompeten dan kreatif.</p>
-        </div>
-    </header>
-
-    <!-- Modul Pembelajaran -->
-    <main class="container">
-        <div class="section-header">
-            <h3>Pilih Modul Pembelajaran</h3>
-            <p>Silakan klik modul sesuai jadwal kelas Anda untuk mengakses silabus dan materi.</p>
-        </div>
-
-        <div class="grid-cards">
-            <!-- Kartu 1: File Pertama (Kelas X) -->
-            <article class="card">
-                <div class="card-cover modul-1">
-                    💻
-                </div>
-                <div class="card-body">
-                    <div class="badge-wrapper">
-                        <span class="badge fase-e">Fase E - Kelas X</span>
-                    </div>
-                    <h4 class="card-title">Informatika Kelas X DKV</h4>
-                    <p class="card-desc">Modul e-learning pembelajaran terpadu Informatika. Fokus pada Struktur Data Dasar, Algoritma Pencarian, dan Berpikir Komputasional.</p>
-                    <div class="card-footer">
-                        <a href="./mapel/informatika-x/index.html" class="btn-access">Buka Ruang Kelas</a>
-                    </div>
-                </div>
-            </article>
-
-            <!-- Kartu 2: File Kedua (Kelas X) -->
-            <article class="card">
-                <div class="card-cover modul-2">
-                    🎨
-                </div>
-                <div class="card-body">
-                    <div class="badge-wrapper">
-                        <span class="badge fase-f">Fase F - Kelas XII</span>
-                    </div>
-                    <h4 class="card-title">Informatika Kelas XII DKV</h4>
-                    <p class="card-desc">Materi semester ganjil berbasis buku Informatika SMA/MA Kelas XII: sistem komputer, algoritma pemrograman, jaringan, keamanan siber, dampak sosial, dan proyek lintas bidang.</p>
-                    <div class="card-footer">
-                        <a href="./mapel/informatika-xii/index.html" class="btn-access">Buka Ruang Kelas</a>
-                    </div>
-                </div>
-            </article>
-
-            <!-- Kartu 3: File Ketiga (Kelas XII) -->
-            <article class="card">
-                <div class="card-cover modul-3">
-                    🚀
-                </div>
-                <div class="card-body">
-                    <div class="badge-wrapper">
-                        <span class="badge fase-f">Fase F - Kelas XII</span>
-                    </div>
-                    <h4 class="card-title">Desain Media Interaktif XII DKV</h4>
-                    <p class="card-desc">Program integrasi tingkat akhir: Pengembangan Web Responsif, UI/UX, Logika Pemrograman Javascript, hingga Deployment Media Interaktif.</p>
-                    <div class="card-footer">
-                        <a href="./mapel/desain-media-interaktif-xii/index.html" class="btn-access secondary">Buka Ruang Kelas</a>
-                    </div>
-                </div>
-            </article>
-        </div>
-    </main>
-
-    <!-- Footer -->
-    <footer>
-        <p>&copy; 2026 Portal Pembelajaran Digital SMK. Hak Cipta Dilindungi.</p>
-    </footer>
-
+<header><div class="wrap">
+<div class="top"><div class="dots"><i></i><i></i><i></i></div><span>SMKS BP Sirajul Huda Al-Aziziyah</span></div>
+<h1>Portal Belajar DKV</h1>
+<p>Materi, praktik, dan jadwal Desain Komunikasi Visual tahun pelajaran 2026/2027. Pilih semester untuk masuk kelas.</p>
+</div></header>
+<main class="wrap">
+<a class="card ganjil" href="./ganjil/index.html" id="ganjil">
+<div class="sw">Ganjil<small>Juli–Desember<br>2026</small></div>
+<div class="body"><span class="badge">Semester berjalan</span><ul><li>Informatika X DKV</li><li>Informatika XII DKV</li><li>Desain Media Interaktif XII DKV</li></ul><span class="btn">Buka semester ganjil</span></div></a>
+<a class="card genap" href="./genap/index.html" id="genap">
+<div class="sw">Genap<small>Januari–Juni<br>2027</small></div>
+<div class="body"><span class="badge">Semester berjalan</span><ul><li>Desain Media Interaktif XII DKV</li><li>Informatika XII DKV</li><li>Informatika X DKV</li><li>Komputer Terapan XI DKV</li></ul><span class="btn">Buka semester genap</span></div></a>
+</main>
+<footer>© 2026 Faridzoel Mossal, S.T., Gr.</footer>
+<script>
+document.querySelector('#'+(new Date()<new Date(2027,0,1)?'ganjil':'genap')+' .badge').style.display='block';
+</script>
 </body>
 </html>

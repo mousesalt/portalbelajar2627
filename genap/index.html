@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal Belajar DKV 2026/2027 — Semester Genap (Aceh)</title>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            gh: {
+              canvas: '#ffffff',
+              subtle: '#f6f8fa',
+              border: '#d0d7de',
+              darkCanvas: '#0d1117',
+              darkSubtle: '#161b22',
+              darkBorder: '#30363d',
+            },
+            libur: '#dc2626',
+          }
+        }
+      }
+    };
+  </script>
+  <!-- Apply saved theme before paint to avoid flash -->
+  <script>
+    (function () {
+      try {
+        const saved = localStorage.getItem('dkv2027_theme');
+        if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; color: #111827 !important; }
+      .print-break { break-inside: avoid; page-break-inside: avoid; }
+    }
+    .holiday-badge {
+      background-color: #dc2626;
+      color: #ffffff;
+    }
+    .holiday-card {
+      border-color: #dc2626 !important;
+      background-color: rgba(220, 38, 38, 0.06);
+    }
+    .dark .holiday-card {
+      background-color: rgba(220, 38, 38, 0.14);
+    }
+  </style>
+</head>
+<body class="bg-[#f6f8fa] text-[#1f2328] dark:bg-[#0d1117] dark:text-[#e6edf3] font-sans antialiased min-h-screen transition-colors duration-200">
+
+  <!-- Top GitHub-Pages Style Navigation Header -->
+  <header class="sticky top-0 z-30 bg-white/95 dark:bg-[#161b22]/95 backdrop-blur border-b border-[#d0d7de] dark:border-[#30363d] no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-center justify-between gap-3 py-3">
+        <!-- Brand & Repository Breadcrumb -->
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-9 h-9 rounded-lg bg-[#1f2328] dark:bg-white text-white dark:text-[#0d1117] flex items-center justify-center shrink-0 shadow-sm">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5 text-sm sm:text-base font-semibold truncate">
+              <span class="text-[#59636e] dark:text-[#8b949e] hidden sm:inline">smk-dkv-aceh /</span>
+              <span class="truncate">portal-belajar-2026-2027</span>
+              <span class="hidden md:inline-flex items-center px-2 py-0.5 text-xs font-medium rounded-full border border-[#d0d7de] dark:border-[#30363d] text-[#59636e] dark:text-[#8b949e]">Genap • 4 JP/mgg</span>
+            </div>
+            <p class="text-xs text-[#59636e] dark:text-[#8b949e] truncate">Kaldik Aceh No. 100.3/800/2025 &amp; 210/2026 • SKB 3 Menteri 2027</p>
+          </div>
+        </div>
+
+        <!-- Utility Controls -->
+        <div class="flex items-center gap-2">
+          <button id="btnExportJson" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-[#d0d7de] dark:border-[#30363d] bg-[#f6f8fa] dark:bg-[#21262d] hover:bg-[#eaeef2] dark:hover:bg-[#30363d] transition" title="Ekspor data &amp; progres ke JSON">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+            <span class="hidden sm:inline">Export JSON</span>
+          </button>
+          <button id="btnPrint" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-[#d0d7de] dark:border-[#30363d] bg-[#f6f8fa] dark:bg-[#21262d] hover:bg-[#eaeef2] dark:hover:bg-[#30363d] transition" title="Cetak atau simpan PDF">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+            <span class="hidden sm:inline">Cetak</span>
+          </button>
+          <button id="btnTheme" type="button" class="inline-flex items-center justify-center p-2 rounded-lg border border-[#d0d7de] dark:border-[#30363d] bg-[#f6f8fa] dark:bg-[#21262d] hover:bg-[#eaeef2] dark:hover:bg-[#30363d] transition" aria-label="Ganti tema terang atau gelap">
+            <svg id="iconSun" class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+            <svg id="iconMoon" class="w-4 h-4 block dark:hidden text-[#1f2328]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Multi-Subject Navigation Tabs -->
+      <nav id="subjectTabs" class="flex gap-1 overflow-x-auto -mb-px" aria-label="Pilih Mata Pelajaran"></nav>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- Toast Notification Banner -->
+    <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-lg bg-[#1f2328] dark:bg-white text-white dark:text-[#0d1117] text-xs font-medium shadow-lg border border-[#30363d] dark:border-[#d0d7de]"></div>
+
+    <!-- Subject Hero & Progress Summary Card -->
+    <section id="subjectHeader" class="bg-white dark:bg-[#161b22] border border-[#d0d7de] dark:border-[#30363d] rounded-xl p-5 sm:p-6 shadow-sm print-break"></section>
+
+    <!-- CP / KI-KD & TP Collapsible / Grid Section -->
+    <section id="curriculumMeta" class="grid grid-cols-1 lg:grid-cols-12 gap-4 print-break"></section>
+
+    <!-- Filter, Search & Progress Reset Toolbar -->
+    <section class="bg-white dark:bg-[#161b22] border border-[#d0d7de] dark:border-[#30363d] rounded-xl p-4 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 no-print">
+      <div class="relative flex-1">
+        <svg class="w-4 h-4 text-[#59636e] dark:text-[#8b949e] absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        <input id="searchInput" type="search" placeholder="Cari topik, bab, KD/TP, tanggal merah, atau aktivitas DKV..." class="w-full pl-9 pr-4 py-2 text-sm rounded-lg border border-[#d0d7de] dark:border-[#30363d] bg-[#f6f8fa] dark:bg-[#0d1117] focus:outline-none focus:ring-2 focus:ring-blue-500">
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <select id="statusFilter" aria-label="Filter status minggu" class="px-3 py-2 text-xs sm:text-sm rounded-lg border border-[#d0d7de] dark:border-[#30363d] bg-[#f6f8fa] dark:bg-[#0d1117] focus:outline-none focus:ring-2 focus:ring-blue-500">
+          <option value="all">Semua Minggu (24)</option>
+          <option value="kbm">KBM Efektif (21)</option>
+          <option value="partial">Ada Tanggal Merah</option>
+          <option value="holiday">Libur Penuh (3)</option>
+          <option value="done">Sudah Selesai</option>
+          <option value="todo">Belum Selesai</option>
+        </select>
+        <button id="btnResetProgress" type="button" class="px-3 py-2 text-xs sm:text-sm font-medium rounded-lg border border-[#dc2626]/40 text-[#dc2626] hover:bg-[#dc2626]/10 transition">
+          Reset Progres
+        </button>
+      </div>
+    </section>
+
+    <!-- 24-Week Schedule & Material Cards Grid -->
+    <section id="weeksGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></section>
+
+    <!-- Calendar Legend & Legal Basis Footer -->
+    <footer class="bg-white dark:bg-[#161b22] border border-[#d0d7de] dark:border-[#30363d] rounded-xl p-5 text-xs text-[#59636e] dark:text-[#8b949e] space-y-3 print-break">
+      <div class="flex flex-wrap items-center gap-3">
+        <span class="inline-flex items-center gap-1.5 font-semibold text-[#1f2328] dark:text-[#e6edf3]">Keterangan Kalender:</span>
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full holiday-badge font-medium">Merah (#dc2626): Libur Nasional / Cuti Bersama / Ramadhan &amp; Idulfitri</span>
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300 font-medium">KBM Efektif: 4 JP / Minggu</span>
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-300 font-medium">Rentang: 4 Januari – 19 Juni 2027 (24 Minggu)</span>
+      </div>
+      <p>
+        Dasar acuan: Kalender Pendidikan Provinsi Aceh TP 2026/2027 (Nomor 100.3/800/2025 dan 210 Tahun 2026) serta SKB 3 Menteri tentang Hari Libur Nasional dan Cuti Bersama Tahun 2027. Catatan sinkronisasi Nyepi: 8 Maret 2027 (SKB 3 Menteri) / 9 Maret 2027 (Kaldik Aceh) keduanya berada dalam Minggu 10 (8–13 Maret 2027).
+      </p>
+    </footer>
+  </main>
+
+  <!-- Detail Modal for Weekly Material -->
+  <div id="detailModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 no-print" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="bg-white dark:bg-[#161b22] border border-[#d0d7de] dark:border-[#30363d] rounded-2xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="flex items-start justify-between gap-4 px-5 py-4 border-b border-[#d0d7de] dark:border-[#30363d]">
+        <div id="modalHeaderMeta" class="min-w-0"></div>
+        <button id="btnCloseModal" type="button" class="p-2 rounded-lg border border-[#d0d7de] dark:border-[#30363d] hover:bg-[#f6f8fa] dark:hover:bg-[#21262d] transition shrink-0" aria-label="Tutup modal">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="modalBody" class="p-5 overflow-y-auto space-y-5 text-sm leading-relaxed"></div>
+      <div class="px-5 py-3.5 border-t border-[#d0d7de] dark:border-[#30363d] bg-[#f6f8fa] dark:bg-[#0d1117] flex flex-wrap items-center justify-between gap-2">
+        <button id="modalToggleDone" type="button" class="px-4 py-2 rounded-lg text-xs font-semibold transition"></button>
+        <button id="btnCloseModalFooter" type="button" class="px-4 py-2 rounded-lg text-xs font-medium border border-[#d0d7de] dark:border-[#30363d] hover:bg-[#eaeef2] dark:hover:bg-[#21262d] transition">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal (Replaces confirm()/alert()) -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4 no-print" role="dialog" aria-modal="true">
+    <div class="bg-white dark:bg-[#161b22] border border-[#d0d7de] dark:border-[#30363d] rounded-xl max-w-md w-full p-5 shadow-xl space-y-4">
+      <h3 class="text-base font-bold">Reset Progres Belajar?</h3>
+      <p class="text-sm text-[#59636e] dark:text-[#8b949e]">Semua tanda centang progres pada mata pelajaran aktif akan dihapus dari penyimpanan lokal peramban.</p>
+      <div class="flex justify-end gap-2">
+        <button id="btnCancelReset" type="button" class="px-3.5 py-2 text-xs font-medium rounded-lg border border-[#d0d7de] dark:border-[#30363d]">Batal</button>
+        <button id="btnConfirmReset" type="button" class="px-3.5 py-2 text-xs font-semibold rounded-lg holiday-badge">Ya, Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+     * 1. MASTER KALENDER 24 MINGGU (4 JANUARI – 19 JUNI 2027)
+     *    Kaldik Provinsi Aceh TP 2026/2027 & SKB 3 Menteri 2027
+     * ========================================================================= */
+    const CALENDAR_WEEKS = [
+      { week: 1,  dates: '4–9 Jan 2027',   fullHoliday: false, holidays: ['4 Jan: Libur Smt. Ganjil', "5 Jan: Isra Mi'raj 1448 H"] },
+      { week: 2,  dates: '11–16 Jan 2027', fullHoliday: false, holidays: [] },
+      { week: 3,  dates: '18–23 Jan 2027', fullHoliday: false, holidays: [] },
+      { week: 4,  dates: '25–30 Jan 2027', fullHoliday: false, holidays: [] },
+      { week: 5,  dates: '1–6 Feb 2027',   fullHoliday: false, holidays: ['5–6 Feb: Cuti Bersama & Tahun Baru Imlek 2578'] },
+      { week: 6,  dates: '8–13 Feb 2027',  fullHoliday: true,  holidays: ['8–13 Feb: Libur Awal Ramadhan 1448 H'] },
+      { week: 7,  dates: '15–20 Feb 2027', fullHoliday: false, holidays: [] },
+      { week: 8,  dates: '22–27 Feb 2027', fullHoliday: false, holidays: [] },
+      { week: 9,  dates: '1–6 Mar 2027',   fullHoliday: true,  holidays: ['1–6 Mar: Libur Akhir Ramadhan 1448 H'] },
+      { week: 10, dates: '8–13 Mar 2027',  fullHoliday: true,  holidays: ['8 Mar (SKB 3 Menteri) / 9 Mar (Kaldik Aceh): Hari Suci Nyepi', '10–11 Mar: Hari Raya Idulfitri 1448 H', '12–13 Mar: Libur Sekitar Idulfitri'] },
+      { week: 11, dates: '15–20 Mar 2027', fullHoliday: false, holidays: [] },
+      { week: 12, dates: '22–27 Mar 2027', fullHoliday: false, holidays: ['25–26 Mar: Cuti Bersama & Wafat Yesus Kristus'] },
+      { week: 13, dates: '29 Mar–3 Apr 2027', fullHoliday: false, holidays: [] },
+      { week: 14, dates: '5–10 Apr 2027',  fullHoliday: false, holidays: [] },
+      { week: 15, dates: '12–17 Apr 2027', fullHoliday: false, holidays: [] },
+      { week: 16, dates: '19–24 Apr 2027', fullHoliday: false, holidays: [] },
+      { week: 17, dates: '26 Apr–1 Mei 2027', fullHoliday: false, holidays: ['1 Mei: Hari Buruh Internasional'] },
+      { week: 18, dates: '3–8 Mei 2027',   fullHoliday: false, holidays: ['6 Mei: Kenaikan Yesus Kristus'] },
+      { week: 19, dates: '10–15 Mei 2027', fullHoliday: false, holidays: [] },
+      { week: 20, dates: '17–22 Mei 2027', fullHoliday: false, holidays: ['17–20 Mei: Iduladha 1448 H, Cuti Bersama, & Waisak 2571 BE'] },
+      { week: 21, dates: '24–29 Mei 2027', fullHoliday: false, holidays: [] },
+      { week: 22, dates: '31 Mei–5 Jun 2027', fullHoliday: false, holidays: ['1 Jun: Hari Lahir Pancasila'] },
+      { week: 23, dates: '7–12 Jun 2027',  fullHoliday: false, holidays: ['6 Jun (Ahad): Tahun Baru Islam 1 Muharam 1449 H'] },
+      { week: 24, dates: '14–19 Jun 2027', fullHoliday: false, holidays: [] }
+    ];
+
+    /* =========================================================================
+     * 2. DATA MULTI-MAPEL (21 SLOT KBM EFEKTIF PER MAPEL)
+     * ========================================================================= */
+    const SUBJECTS = [
+      {
+        id: 'dmi-xii',
+        shortTitle: 'DMI XII DKV',
+        title: 'Desain Media Interaktif (Kelas XII DKV)',
+        source: 'Siwi Widi Asmoro & Joko Pramono, Desain Media Interaktif SMK/MAK Kelas XII, Penerbit ANDI, 2019 (KD 3.1–3.13)',
+        cpLabel: 'KI / KD Fokus Semester Genap (KD 3.8–3.13 + Penguatan KD 3.1–3.7)',
+        cpText: 'Menerapkan dan merancang pengolahan multimedia interaktif berbasis kode/action script (Bab V, hlm. 137–168), mekanisme publikasi produk multimedia interaktif lintas platform (Bab VI, hlm. 169–198), serta evaluasi kelayakan teknis, visual, dan UX produk multimedia interaktif (Bab VII, hlm. 199–230) hingga Ulangan Akhir Semester II (hlm. 231).',
+        tps: [
+          'Menyelaraskan konsep, antarmuka pengguna (UI), dan penggabungan aset media dari Bab I–IV.',
+          'Menerapkan pengolahan logika, navigasi, variabel, dan interaksi pengguna pada multimedia interaktif (KD 3.8–3.9).',
+          'Mengemas dan memublikasikan produk multimedia interaktif ke format web, desktop, dan mobile (KD 3.10–3.11).',
+          'Melaksanakan pengujian fungsional, evaluasi usability, dan penyempurnaan produk DKV (KD 3.12–3.13).'
+        ],
+        lessons: [
+          ['Penguatan Bab I–II', 'Review Konsep & Storyboard Multimedia Interaktif', 'KD 3.1–3.4', 'Menyegarkan kembali struktur navigasi linear, hierarkis, non-linear, dan komposit serta alur produksi pra-produksi DKV.', 'Audit ulang storyboard dan flowchart proyek portofolio DKV kelas XII.', 'Tuliskan 3 perbaikan alur navigasi pada proyek semester ganjil Anda.'],
+          ['Penguatan Bab III–IV', 'Konsolidasi UI & Penggabungan Aset Media', 'KD 3.5–3.7', 'Menyeragamkan grid, tipografi layar, ikonografi vektor, audio latar, dan kompresi video sebelum tahap pemrograman.', 'Rapikan library aset (SVG/PNG/MP3/MP4) dan sistem warna proyek.', 'Mengapa konsistensi rasio kontras penting bagi keterbacaan UI?'],
+          ['Bab V (hlm. 137–142)', 'Pengenalan Pengolahan pada Multimedia Interaktif', 'KD 3.8', 'Memahami peran event, listener, state, dan skrip interaksi dalam menggerakkan elemen visual statis menjadi responsif.', 'Buat prototipe halaman beranda dengan 3 tombol navigasi aktif.', 'Bedakan event klik, hover, dan tekan-tahan dalam interaksi layar sentuh.'],
+          ['Bab V (hlm. 143–148)', 'Kontrol Timeline, Scene, dan Transisi Layar', 'KD 3.8', 'Mengatur perpindahan antar-scene, jeda animasi, dan transisi halus agar tidak mengganggu fokus audiens.', 'Implementasikan transisi antar-halaman profil, galeri, dan kontak.', 'Kapan transisi animasi justru menurunkan kenyamanan pengguna?'],
+          ['Bab V (hlm. 149–154)', 'Variabel, Kondisi Logika, dan Skor Interaktif', 'KD 3.9', 'Menggunakan variabel dan percabangan kondisi untuk kuis edukasi, katalog filter, maupun simulasi visual.', 'Bangun modul kuis interaktif 5 soal bertema sejarah desain grafis.', 'Rancang pseudocode sederhana untuk menghitung persentase skor.'],
+          ['Bab V (hlm. 155–160)', 'Pengolahan Audio, Video, dan Kontrol Media', 'KD 3.9', 'Menambahkan kontrol play, pause, mute, dan penyesuaian volume secara sinkron dengan interaksi pengguna.', 'Integrasikan pemutar audio narasi dan video teaser karya DKV.', 'Apa dampak autoplay audio tanpa izin terhadap pengalaman pengguna?'],
+          ['Bab V (hlm. 161–165)', 'Validasi Input Formulir dan Umpan Balik Visual', 'KD 3.9', 'Menangani input teks pengguna, pesan kesalahan ramah, dan indikator keberhasilan tanpa popup bawaan.', 'Buat formulir pemesanan jasa desain dengan validasi kolom wajib.', 'Daftar 3 contoh pesan error yang jelas dan membantu pengguna.'],
+          ['Bab V (hlm. 166–168)', 'Integrasi Modul & Uji Coba Bab V', 'KD 3.8–3.9', 'Menyatukan seluruh skrip navigasi, kuis, dan kontrol media menjadi satu build fungsional bebas galat.', 'Lakukan demo internal antar-teman dan catat bug interaksi.', 'Bagian skrip mana yang paling sering memicu kesalahan referensi?'],
+          ['Bab VI (hlm. 169–174)', 'Konsep Mekanisme Publikasi Produk Interaktif', 'KD 3.10', 'Memahami perbedaan distribusi offline (executable/kiosk), web (HTML5), dan paket aplikasi mobile.', 'Tentukan target platform utama untuk karya tugas akhir DKV.', 'Bandingkan kelebihan distribusi HTML5 dibanding installer desktop.'],
+          ['Bab VI (hlm. 175–180)', 'Optimasi Ukuran Berkas dan Manajemen Aset', 'KD 3.10', 'Menerapkan kompresi gambar lossless/lossy, subset font, dan struktur folder rapi untuk mempercepat waktu muat.', 'Kompres seluruh aset gambar hingga total ukuran build turun minimal 30%.', 'Catat perbandingan ukuran berkas sebelum dan sesudah optimasi.'],
+          ['Bab VI (hlm. 181–186)', 'Pengaturan Ekspor & Pengemasan Paket Web', 'KD 3.11', 'Menyiapkan berkas indeks, metadata judul, ikon favicon, serta pengujian path relatif agar tidak rusak saat dipindah.', 'Ekspor paket web statis dan uji jalankan melalui server lokal.', 'Mengapa path absolut lokal gagal ketika proyek dibuka di komputer lain?'],
+          ['Bab VI (hlm. 187–192)', 'Publikasi Lintas Resolusi & Perangkat Mobile', 'KD 3.11', 'Menyesuaikan rasio aspek, ukuran target sentuh, dan tata letak responsif pada ponsel serta tablet.', 'Uji tampilan produk pada layar 360px, 768px, dan 1280px.', 'Elemen apa yang perlu diubah agar nyaman disentuh satu tangan?'],
+          ['Bab VI (hlm. 193–198)', 'Dokumentasi Panduan Penggunaan & Rilis', 'KD 3.10–3.11', 'Menyusun lembar petunjuk instalasi, kebutuhan sistem minimum, dan catatan versi produk.', 'Tulis dokumen README satu halaman untuk produk interaktif Anda.', 'Informasi apa yang wajib dibaca klien sebelum menjalankan aplikasi?'],
+          ['Bab VII (hlm. 199–204)', 'Konsep Evaluasi Produk Multimedia Interaktif', 'KD 3.12', 'Mengenal dimensi evaluasi: fungsionalitas, keterbacaan visual, konsistensi navigasi, dan efisiensi alur.', 'Susun instrumen rubrik evaluasi berisi 10 indikator terukur.', 'Apa perbedaan evaluasi teknis oleh pembuat dan uji pengguna nyata?'],
+          ['Bab VII (hlm. 205–210)', 'Pengujian Black-Box & Daftar Periksa Bug', 'KD 3.12', 'Menguji setiap tombol, tautan, input, dan media menggunakan skenario kasus uji positif dan negatif.', 'Isi tabel log pengujian untuk minimal 12 skenario interaksi.', 'Kelompokkan temuan bug ke tingkat kritis, sedang, dan minor.'],
+          ['Bab VII (hlm. 211–216)', 'Uji Kebergunaan (Usability Testing) Pengguna', 'KD 3.13', 'Mengamati responden menyelesaikan tugas spesifik tanpa diarahkan untuk menemukan hambatan UX.', 'Lakukan uji coba singkat pada 3 responden siswa/guru DKV.', 'Catat tugas yang paling lama diselesaikan responden dan alasannya.'],
+          ['Bab VII (hlm. 217–222)', 'Perbaikan Visual, Kontras, dan Aksesibilitas', 'KD 3.13', 'Menindaklanjuti hasil evaluasi dengan memperbaiki hierarki tipografi, kontras warna, dan label alternatif.', 'Terapkan revisi tahap akhir dan dokumentasikan sebelum-sesudah.', 'Bagaimana kontras warna membantu pengguna di ruang terang?'],
+          ['Bab VII (hlm. 223–230)', 'Laporan Akhir Evaluasi & Portofolio Produk', 'KD 3.12–3.13', 'Merangkum metrik pengujian, bukti tangkapan layar, dan refleksi proses kreatif DKV.', 'Finalisasi laporan evaluasi produk dalam format siap cetak.', 'Apa pelajaran desain terpenting dari proyek semester ini?'],
+          ['Pra-UAS II', 'Review Terpadu Bab V, VI, dan VII', 'KD 3.8–3.13', 'Latihan soal pemecahan kasus pengolahan interaksi, publikasi lintas platform, dan evaluasi produk.', 'Kerjakan simulasi studi kasus 25 soal pilihan ganda & uraian.', 'Tandai dua topik yang masih memerlukan pendalaman.'],
+          ['UAS II (hlm. 231)', 'Ulangan Akhir Semester II (Teori & Praktik)', 'KD 3.8–3.13', 'Pelaksanaan asesmen akhir semester mencakup evaluasi konsep dan verifikasi produk akhir.', 'Kumpulkan paket rilis final dan ikuti ujian tertulis UAS II.', 'Refleksikan kesiapan karya Anda untuk dipamerkan di jurusan.'],
+          ['Remedial & Pengayaan', 'Umpan Balik Rapor & Kurasi Pameran DKV', 'KD 3.1–3.13', 'Perbaikan nilai bagi peserta remedial serta kurasi karya terbaik untuk galeri digital jurusan.', 'Unggah versi terbaik karya ke katalog portofolio kelas XII.', 'Tentukan satu fitur lanjutan jika proyek dikembangkan pasca-SMK.']
+        ]
+      },
+      {
+        id: 'inf-xii',
+        shortTitle: 'Informatika XII DKV',
+        title: 'Informatika Fase F (Kelas XII DKV)',
+        source: 'Acuan: Buku Panduan Guru Informatika Kelas XI Fase F, Paulina H. Prima Rosa dkk., Kemendikbudristek, 2021 (Tabel 1.1 Pemetaan Fase F XI–XII, Bab 4, Bab 5, Bab 6)',
+        cpLabel: 'Capaian Pembelajaran Fase F (Pemetaan Tabel 1.1 Kelas XI–XII)',
+        cpText: 'Peserta didik mampu memahami arsitektur dan mekanisme jaringan komputer serta internet (Bab 4), mengembangkan aplikasi mobile sederhana terintegrasi pustaka kecerdasan artifisial (Bab 5), serta menuntaskan proyek analisis data bertema lingkungan "Hutanku Dulu, Kini, dan yang Akan Datang" dalam wujud infografis/poster DKV, laporan, dan presentasi (Bab 6).',
+        tps: [
+          'Memetakan cakupan materi Informatika Fase F Kelas XI–XII berdasarkan Tabel 1.1 buku acuan.',
+          'Menganalisis topologi jaringan, model OSI 7 layer, packet switching, deteksi/koreksi galat, serta transmisi & encoding.',
+          'Merancang aplikasi mobile berbasis App Inventor dengan library AI (Text to Speech, Speechboard, Image Classifier, Kalkulator Suara).',
+          'Mengolah data deforestasi dan SDG menjadi visualisasi infografis/poster DKV yang komunikatif dan berbasis bukti.'
+        ],
+        lessons: [
+          ['Tabel 1.1 Fase F', 'Orientasi & Pemetaan Fase F Kelas XI–XII', 'JKI • AP • AD', 'Memahami kesinambungan elemen Informatika pada Tabel 1.1 serta keterkaitannya dengan produksi media DKV.', 'Buat peta konsep hubungan jaringan, aplikasi AI, dan visualisasi data.', 'Elemen mana yang paling mendukung proyek desain komunikasi visual Anda?'],
+          ['Bab 4 • JKI', 'Topologi Jaringan Komputer di Studio DKV', 'Topologi', 'Membandingkan topologi star, bus, ring, mesh, dan tree dari sisi biaya, keandalan, dan kemudahan perawatan.', 'Gambar skema topologi jaringan lab multimedia berisi 20 komputer.', 'Mengapa topologi star dominan dipakai di laboratorium sekolah?'],
+          ['Bab 4 • JKI', 'Model Referensi OSI 7 Layer', 'OSI 7 Layer', 'Menguraikan fungsi lapisan Physical hingga Application saat desainer mengirim berkas proyek ke server cloud.', 'Susun tabel analogi pengiriman paket desain melalui 7 lapisan OSI.', 'Pada lapisan mana protokol HTTP dan enkripsi bekerja?'],
+          ['Bab 4 • JKI', 'Packet Switching & Perutean Data', 'Packet Switching', 'Memahami pemecahan berkas besar menjadi paket kecil, penomoran urut, dan perakitan ulang di tujuan.', 'Simulasikan pemecahan gambar poster menjadi 6 paket bernomor.', 'Apa keuntungan packet switching dibanding jalur tunggal tetap?'],
+          ['Bab 4 • JKI', 'Error Detection & Correction', 'Parity & Checksum', 'Menerapkan konsep bit paritas dan checksum sederhana untuk mendeteksi kerusakan bit saat transmisi.', 'Hitung bit paritas genap untuk 4 deret biner 7-bit.', 'Mengapa deteksi galat krusial saat mengunduh berkas cetak resolusi tinggi?'],
+          ['Bab 4 • JKI', 'Transmisi Data & Encoding Digital', 'Encoding', 'Mengenal sinyal analog/digital, bandwidth, latensi, serta representasi karakter ASCII dan UTF-8.', 'Konversi inisial nama Anda ke kode biner ASCII 8-bit.', 'Mengapa UTF-8 penting untuk menampilkan teks multibahasa di web?'],
+          ['Bab 4 • JKI', 'Evaluasi Formatif Jaringan Komputer', 'Review Bab 4', 'Meninjau kembali studi kasus gangguan jaringan studio dan pemilihan media transmisi kabel vs nirkabel.', 'Selesaikan lembar studi kasus troubleshooting jaringan kelas.', 'Langkah pertama apa yang dilakukan saat koneksi internet terputus?'],
+          ['Bab 5 • Mobile AI', 'Pengenalan App Inventor & Library AI', 'App Inventor', 'Mengenal antarmuka Designer dan Blocks pada App Inventor untuk membangun aplikasi Android visual.', 'Rancang sketsa wireframe 1 layar aplikasi edukasi DKV.', 'Apa perbedaan komponen terlihat dan komponen non-terlihat?'],
+          ['Bab 5 • Mobile AI', 'Aplikasi Text to Speech (TTS)', 'Text to Speech', 'Mengubah teks deskripsi karya menjadi keluaran suara otomatis untuk mendukung aksesibilitas visual.', 'Buat aplikasi pembaca caption poster menggunakan blok TextToSpeech.', 'Bagaimana pengaturan pitch dan speech rate memengaruhi kejelasan?'],
+          ['Bab 5 • Mobile AI', 'Aplikasi Speechboard (Speech to Text)', 'Speechboard', 'Menangkap perintah suara pengguna melalui SpeechRecognizer dan menampilkannya sebagai catatan cepat.', 'Bangun papan dikte ide desain yang mencatat kalimat ke daftar.', 'Faktor lingkungan apa yang menurunkan akurasi pengenalan suara?'],
+          ['Bab 5 • Mobile AI', 'Aplikasi Image Classifier', 'Image Classifier', 'Mengintegrasikan model klasifikasi citra untuk mengenali objek foto dan menampilkan label serta tingkat keyakinan.', 'Uji klasifikasi 5 objek sekitar kelas (botol, buku, mouse, dll.).', 'Mengapa pencahayaan dan sudut foto memengaruhi skor prediksi?'],
+          ['Bab 5 • Mobile AI', 'Aplikasi Kalkulator Suara', 'Kalkulator Suara', 'Menggabungkan pengenalan suara, pemrosesan operasi aritmetika, dan pembacaan hasil berbasis TTS.', 'Rakit kalkulator suara untuk menghitung estimasi ukuran cetak cm ke piksel.', 'Bagaimana menangani input suara yang tidak dikenali sebagai angka?'],
+          ['Bab 5 • Mobile AI', 'Uji Coba & Kurasi UI Aplikasi AI', 'Review Bab 5', 'Menyempurnakan tipografi, warna tombol, dan alur umpan balik pada salah satu aplikasi AI pilihan.', 'Dokumentasikan tangkapan layar aplikasi dan blok logika utamanya.', 'Apa etika penggunaan AI yang perlu disampaikan kepada pengguna?'],
+          ['Bab 6 • Proyek AD', 'Peluncuran Proyek: Hutanku Dulu, Kini, dan Akan Datang', 'Deforestasi & SDG', 'Memahami konteks deforestasi Indonesia serta kaitannya dengan target Sustainable Development Goals (SDG 13 & 15).', 'Rumuskan 2 pertanyaan analitis tentang perubahan tutupan hutan.', 'Mengapa data jangka panjang penting sebelum membuat kampanye lingkungan?'],
+          ['Bab 6 • Proyek AD', 'Pengumpulan & Pembersihan Data Hutan', 'Data Cleaning', 'Memeriksa kelengkapan baris, satuan hektare, konsistensi tahun, dan sumber data resmi.', 'Rapikan tabel data tutupan hutan minimal 5 periode tahun.', 'Kesalahan apa yang muncul jika satuan data tidak diseragamkan?'],
+          ['Bab 6 • Proyek AD', 'Analisis Tren & Perhitungan Persentase', 'Analisis Tren', 'Menghitung selisih luas, laju perubahan tahunan, serta perbandingan antar-wilayah secara akurat.', 'Buat ringkasan angka kunci (fakta utama) untuk narasi kampanye.', 'Pilih 3 angka paling kuat yang mudah dipahami masyarakat umum.'],
+          ['Bab 6 • Proyek AD', 'Perancangan Visualisasi Infografis / Poster DKV', 'Infografis DKV', 'Menerjemahkan tabel angka menjadi grafik batang/garis, ikonografi, dan hierarki tipografi poster kampanye.', 'Susun draf poster infografis A3 bertema "Hutanku Dulu, Kini, dan Akan Datang".', 'Bagaimana mencegah grafik menyesatkan pembaca melalui skala sumbu?'],
+          ['Bab 6 • Proyek AD', 'Penyusunan Laporan Analisis Data', 'Laporan Proyek', 'Menulis laporan terstruktur berisi latar belakang, sumber data, metode, visualisasi, dan rekomendasi aksi.', 'Lengkapi draf laporan 4–6 halaman beserta sitasi sumber data.', 'Mengapa keterbukaan sumber data meningkatkan kredibilitas karya DKV?'],
+          ['Bab 6 • Proyek AD', 'Presentasi Publik & Kritik Karya DKV', 'Presentasi', 'Menyampaikan temuan data dan alasan pemilihan elemen visual secara runtut dalam waktu 5 menit.', 'Presentasikan poster infografis dan laporan di depan kelas.', 'Catat satu masukan audiens untuk menyempurnakan poster Anda.'],
+          ['Asesmen Akhir', 'Asesmen Sumatif Semester Genap Informatika XII', 'Bab 4, 5, 6', 'Evaluasi menyeluruh konsep jaringan, aplikasi mobile AI, dan interpretasi data lingkungan.', 'Ikuti evaluasi sumatif dan unggah berkas poster final.', 'Bagian proyek mana yang paling melatih berpikir kritis Anda?'],
+          ['Refleksi & Arsip', 'Pengarsipan Portofolio Digital Lintas Mapel', 'Portofolio', 'Menggabungkan hasil infografis, dokumentasi aplikasi AI, dan ringkasan materi ke arsip siswa.', 'Periksa kelengkapan seluruh tautan dan berkas portofolio.', 'Tuliskan rencana penerapan literasi data di dunia kerja kreatif.']
+        ]
+      },
+      {
+        id: 'inf-x',
+        shortTitle: 'Informatika X DKV',
+        title: 'Informatika Kelas X DKV',
+        source: 'Kusmadi dkk., Informatika SMK/MAK Kelas X Semester 1, Kemendikbudristek, 2022 (Bab 1–5)',
+        cpLabel: 'Capaian Pembelajaran Informatika Kelas X (Bab 1–5)',
+        cpText: 'Membangun fondasi Berpikir Komputasional (Bab 1), kecakapan Teknologi Informasi dan Komunikasi untuk produksi dokumen dan presentasi kreatif (Bab 2), pemahaman Sistem Komputer (Bab 3), Jaringan Komputer dan Internet yang aman (Bab 4), serta dasar Analisis Data visual (Bab 5).',
+        tps: [
+          'Menerapkan dekomposisi, pengenalan pola, abstraksi, dan algoritma pada tugas desain dasar (Bab 1).',
+          'Mengintegrasikan aplikasi perkantoran, penyimpanan awan, dan pencarian informasi kredibel (Bab 2).',
+          'Mengidentifikasi perangkat keras grafis, sistem operasi, dan interaksi manusia-komputer (Bab 3).',
+          'Memahami konektivitas jaringan, proteksi data pribadi, serta pengolahan dan visualisasi data dasar (Bab 4–5).'
+        ],
+        lessons: [
+          ['Bab 1 • BK', 'Proposisi, Negasi, Konjungsi, dan Disjungsi', 'Logika Dasar', 'Mengenal pernyataan bernilai benar/salah dan operator logika sebagai dasar pengambilan keputusan.', 'Buat 6 contoh proposisi bertema aktivitas studio DKV.', 'Kapan pernyataan konjungsi (DAN) bernilai benar?'],
+          ['Bab 1 • BK', 'Dekomposisi Masalah Proyek Desain', 'Dekomposisi', 'Memecah tugas besar (misalnya membuat poster acara sekolah) menjadi subtugas kecil yang mudah dikelola.', 'Uraikan pembuatan poster menjadi 8 langkah berurutan.', 'Apa manfaat dekomposisi saat bekerja dalam tim?'],
+          ['Bab 1 • BK', 'Pengenalan Pola & Abstraksi Visual', 'Pola & Abstraksi', 'Menemukan kesamaan tata letak dan menyaring detail yang tidak penting agar pesan utama menonjol.', 'Sederhanakan foto objek menjadi ikon vektor 3 bentuk dasar.', 'Mengapa ikon aplikasi selalu menghindari detail berlebihan?'],
+          ['Bab 1 • BK', 'Algoritma & Flowchart Sederhana', 'Flowchart', 'Menyusun urutan langkah logis menggunakan simbol terminator, proses, keputusan, dan panah alur.', 'Gambar flowchart proses ekspor dan cetak tugas DKV.', 'Apa perbedaan simbol persegi panjang dan belah ketupat?'],
+          ['Bab 2 • TIK', 'Integrasi Aplikasi Perkantoran', 'Integrasi TIK', 'Menghubungkan tabel data spreadsheet ke dokumen pengolah kata dan slide presentasi secara efisien.', 'Buat proposal kegiatan DKV dengan tabel anggaran terhubung.', 'Mengapa gaya heading otomatis memudahkan pembuatan daftar isi?'],
+          ['Bab 2 • TIK', 'Pencarian Informasi Kredibel & Lisensi Karya', 'Literasi Digital', 'Menggunakan kata kunci efektif, memeriksa sumber primer, serta memahami lisensi Creative Commons.', 'Cari 3 aset font/gambar berlisensi bebas dan catat atribusinya.', 'Mengapa tidak semua gambar di mesin pencari bebas dipakai komersial?'],
+          ['Bab 2 • TIK', 'Kolaborasi Cloud & Struktur Penamaan Berkas', 'Manajemen Berkas', 'Mengatur folder proyek, penamaan versi yang konsisten, dan berbagi akses lihat/edit dengan aman.', 'Susun struktur folder proyek semester dengan format YYYYMMDD_Nama.', 'Apa risiko memberi nama berkas "revisi_final_banget"?'],
+          ['Bab 2 • TIK', 'Presentasi Visual Efektif', 'Slide DKV', 'Menerapkan prinsip kontras, ruang kosong, dan pembatasan teks per slide saat memaparkan ide.', 'Rancang 5 slide perkenalan karya DKV pilihan Anda.', 'Berapa jumlah gagasan utama ideal dalam satu slide?'],
+          ['Bab 3 • SK', 'Perangkat Keras Komputer untuk Desain', 'Hardware', 'Mengenal fungsi CPU, GPU, RAM, penyimpanan SSD/HDD, serta monitor berakurasi warna.', 'Bandingkan spesifikasi minimum PC kantor dan PC desain grafis.', 'Komponen apa yang paling terasa saat membuka berkas berlapis banyak?'],
+          ['Bab 3 • SK', 'Perangkat Lunak & Sistem Operasi', 'Software & OS', 'Membedakan sistem operasi, driver perangkat, dan aplikasi pengolah vektor/raster.', 'Daftar 5 aplikasi desain beserta format berkas aslinya.', 'Mengapa pembaruan driver grafis penting bagi stabilitas aplikasi?'],
+          ['Bab 3 • SK', 'Interaksi Manusia dan Komputer (HCI)', 'HCI', 'Memahami antarmuka baris perintah (CLI), antarmuka grafis (GUI), dan antarmuka suara/sentuh.', 'Amati pintasan keyboard favorit yang mempercepat kerja desain.', 'Bagaimana GUI membantu pemula belajar aplikasi kreatif?'],
+          ['Bab 3 • SK', 'Sistem Bilangan Biner & Representasi Warna RGB', 'Biner & RGB', 'Mengenal keterkaitan nilai 0–255 (8-bit per kanal) dengan pembentukan warna digital di layar.', 'Uji kombinasi 4 kode warna RGB/HEX dan catat hasilnya.', 'Warna apa yang terbentuk dari nilai RGB (255, 255, 255)?'],
+          ['Bab 4 • JKI', 'Jaringan Lokal (LAN), Wi-Fi, dan Internet', 'Jaringan Dasar', 'Memahami cara perangkat kelas terhubung ke router, switch, dan penyedia layanan internet.', 'Identifikasi perangkat jaringan yang terlihat di ruang praktik.', 'Apa perbedaan jaringan lokal dan jaringan internet publik?'],
+          ['Bab 4 • JKI', 'Konektivitas Aman & Tethering Perangkat', 'Keamanan Koneksi', 'Mengenal risiko Wi-Fi publik terbuka, penggunaan kata sandi kuat, dan autentikasi dua faktor.', 'Aktifkan daftar periksa keamanan akun belajar siswa.', 'Mengapa login akun penting sebaiknya dihindari di Wi-Fi tanpa sandi?'],
+          ['Bab 4 • JKI', 'Proteksi Data Pribadi & Jejak Digital', 'Privasi Digital', 'Memahami data sensitif yang tidak boleh dibagikan sembarangan di media sosial dan portofolio.', 'Audit informasi pribadi yang tampil pada profil digital Anda.', 'Contoh informasi apa yang wajib disamarkan sebelum unggah tangkapan layar?'],
+          ['Bab 4 • JKI', 'Latihan Terpadu Sistem Komputer & Jaringan', 'Review Bab 3–4', 'Menyelesaikan studi kasus pemilihan perangkat dan keamanan pengiriman berkas klien.', 'Kerjakan 10 soal analisis kasus perangkat & jaringan.', 'Bagaimana cara mengirim berkas proyek besar dengan aman?'],
+          ['Bab 5 • AD', 'Pengenalan Data, Tipe Data, dan Tabel', 'Dasar Data', 'Membedakan data teks, angka, tanggal, dan kategori dalam lembar kerja terstruktur.', 'Buat tabel survei 15 responden tentang aplikasi desain favorit.', 'Mengapa satu kolom sebaiknya hanya memuat satu jenis data?'],
+          ['Bab 5 • AD', 'Pengurutan, Penyaringan, dan Fungsi Dasar', 'Olah Data', 'Menggunakan pengurutan, filter, SUM, AVERAGE, COUNT, MIN, dan MAX untuk meringkas data survei.', 'Hitung rata-rata dan nilai tertinggi dari data survei kelas.', 'Kapan fungsi COUNT lebih tepat digunakan dibanding SUM?'],
+          ['Bab 5 • AD', 'Visualisasi Data: Grafik Batang, Garis, & Lingkaran', 'Grafik Dasar', 'Memilih jenis grafik sesuai tujuan perbandingan, tren waktu, atau proporsi bagian.', 'Ubah hasil survei kelas menjadi 2 grafik yang mudah dibaca.', 'Mengapa diagram lingkaran kurang cocok untuk lebih dari 6 kategori?'],
+          ['Bab 5 • AD', 'Asesmen Akhir Semester Genap Informatika X', 'Bab 1–5', 'Evaluasi menyeluruh berpikir komputasional, TIK, sistem komputer, jaringan, dan analisis data.', 'Ikuti asesmen akhir semester dan kumpulkan lembar kerja data.', 'Topik mana dari Bab 1–5 yang paling sering Anda pakai sehari-hari?'],
+          ['Refleksi Semester', 'Kurasi Buku Catatan Digital Kelas X', 'Portofolio', 'Merapikan seluruh latihan, flowchart, dan grafik data sebagai bekal naik ke kelas XI DKV.', 'Simpan arsip PDF portofolio semester genap kelas X.', 'Tuliskan satu keterampilan digital yang ingin Anda kuasai tahun depan.']
+        ]
+      }
+    ];
+
+    /* ===== MAPEL: KOMPUTER TERAPAN XI DKV ===== */
+    SUBJECTS.push({
+  "id": "kt-xi",
+  "shortTitle": "KT XI DKV",
+  "title": "Komputer Terapan (Kelas XI DKV)",
+  "source": "Kusmadi dkk., Informatika SMK/MAK Kelas X Sem. 1 (2022); Dela Chaerani dkk., Koding & Kecerdasan Artifisial SMA/MA Kelas X (2025), adaptasi 18 pertemuan. Jadwal Kamis JP 5–8.",
+  "cpLabel": "Tujuan Umum Semester Genap (adaptasi, bukan CP resmi)",
+  "cpText": "Menggunakan komputasi, perangkat, jaringan, data, basis data, kecerdasan artifisial, dan multimedia secara sistematis, aman, dan etis untuk menghasilkan serta memublikasikan karya DKV.",
+  "tps": [
+    "Menguraikan masalah alur kerja DKV dan memilih perangkat serta aplikasi yang sesuai.",
+    "Mengelola berkas, data, dan katalog aset secara terstruktur dan aman.",
+    "Memanfaatkan AI dan design thinking secara kritis dan bertanggung jawab.",
+    "Memproduksi dan memublikasikan konten multimedia sesuai brief, hak cipta, dan etika."
+  ],
+  "lessons": [
+    [
+      "KKA Bab 1 • Inf Bab 1",
+      "Berpikir Komputasional untuk Alur Kerja DKV",
+      "Diagnostik",
+      "Berpikir komputasional; pemecahan masalah; dekomposisi, pengenalan pola, abstraksi, dan algoritma; penalaran serta evaluasi alternatif solusi.",
+      "Inti: kelompok memetakan sumber masalah, mengelompokkan pekerjaan, memilih informasi penting, lalu membuat alur kerja dari brief sampai ekspor final. Hasil: Peta alur kerja desain satu halaman disertai daftar masalah, prioritas, dan solusi.",
+      "Langkah mana dalam alur desainmu yang paling sering membuat terlambat?"
+    ],
+    [
+      "KKA Bab 2",
+      "Algoritma dan Otomasi Proses Kerja Kreatif",
+      "Flowchart",
+      "Algoritma dasar; input-proses-output; flowchart; algoritma terstruktur; array; pencarian dan pengurutan; pemrograman teks dan debugging sebagai pengenalan konsep.",
+      "Inti: siswa membuat flowchart untuk penamaan, pengelompokan, dan ekspor beberapa aset; simulasi data daftar berkas; uji alur dengan skenario salah nama/format. Hasil: Flowchart SOP manajemen/ekspor berkas desain dan tabel uji skenario.",
+      "Kesalahan logika apa yang kamu temukan saat menguji flowchart?"
+    ],
+    [
+      "Inf Bab 3",
+      "Sistem Komputer dan Kesiapan Workstation DKV",
+      "Workstation",
+      "Komponen perangkat keras; perangkat lunak dan sistem operasi; mekanisme kerja komputer; antarmuka pengguna; instalasi dan pemeliharaan sistem operasi pada tingkat konseptual.",
+      "Inti: identifikasi perangkat laboratorium; hubungkan spesifikasi dengan tugas desain; simulasi diagnosis masalah ruang penyimpanan penuh, aplikasi lambat, atau periferal tidak terbaca. Hasil: Lembar rekomendasi workstation DKV dan checklist pemeriksaan/perawatan.",
+      "Komponen apa yang paling perlu ditingkatkan pada workstation DKV, dan mengapa?"
+    ],
+    [
+      "Inf Bab 2",
+      "TIK dan Integrasi Aplikasi Produktivitas",
+      "Integrasi TIK",
+      "Aplikasi komunikasi; strategi pencarian informasi digital; fitur lanjut pengolah kata/angka/presentasi; integrasi aplikasi perkantoran dan penyajian konten.",
+      "Inti: siswa mencari referensi, menyusun brief/proposal di dokumen, membuat anggaran atau jadwal di spreadsheet, lalu menyajikan konsep melalui slide yang mengintegrasikan grafik/gambar. Hasil: Paket dokumen brief/proposal, lembar anggaran atau jadwal, dan presentasi proyek.",
+      "Bagaimana integrasi aplikasi menghemat waktu penyusunan proposal?"
+    ],
+    [
+      "Inf Bab 4",
+      "Jaringan Komputer dan Kolaborasi Berkas Kreatif",
+      "LAN/Cloud",
+      "Konsep jaringan; perangkat jaringan; topologi; konektivitas kabel/nirkabel; Wi-Fi, Bluetooth, hotspot; berbagi data dan perlindungan koneksi.",
+      "Inti: identifikasi jaringan sekolah; praktik berbagi satu berkas non-sensitif melalui metode yang diizinkan; buat struktur folder proyek dan aturan versi; bandingkan akses lihat/edit. Hasil: Folder kolaborasi simulasi dan SOP sederhana berbagi/versi berkas.",
+      "Apa risiko memberi hak edit kepada semua orang pada folder bersama?"
+    ],
+    [
+      "Inf Bab 5 • KKA Bab 5",
+      "Keamanan Informasi dan Perlindungan Aset Digital",
+      "Keamanan",
+      "Informasi digital; privasi; keamanan informasi; ancaman digital; perlindungan sederhana; teknik keamanan saat berbagi konten; pencadangan dan enkripsi sebagai konsep.",
+      "Inti: siswa mengelompokkan contoh data; membuat daftar risiko; mempraktikkan pemeriksaan pengaturan keamanan yang tersedia tanpa membuka data pribadi; merancang pola backup 3-2-1 sebagai pengayaan praktik. Hasil: Checklist keamanan akun, perangkat, dan aset proyek DKV.",
+      "Kebiasaan keamanan apa yang akan kamu ubah mulai minggu ini?"
+    ],
+    [
+      "Inf Bab 5",
+      "Pengumpulan dan Analisis Data Audiens dan Ulangan Harian 1",
+      "UH 1",
+      "Informasi digital; pemodelan data; pengumpulan data; keamanan sederhana; siklus pengolahan data: pengumpulan, pengolahan, visualisasi, analisis, interpretasi, dan publikasi.",
+      "Inti: siswa melakukan survei singkat tanpa mengumpulkan data sensitif; merapikan data; menghitung frekuensi/persentase; membuat grafik dan menyusun kesimpulan desain. Hasil: Mini riset audiens, spreadsheet berisi data/grafik, dan rekomendasi desain.",
+      "Keputusan desain apa yang berubah setelah melihat data audiens?"
+    ],
+    [
+      "Asesmen Tengah Semester",
+      "Penilaian Tengah Semester (PTS/UTS)",
+      "PTS/UTS",
+      "Review dan evaluasi materi minggu 1–7; penekanan pada penerapan konsep, bukan hafalan istilah semata.",
+      "Inti: laksanakan PTS/UTS tertulis, praktik, atau kombinasi sesuai kebijakan sekolah. Contoh praktik: analisis alur kerja dan pengelolaan data proyek desain. Hasil: Hasil PTS/UTS dan catatan pemetaan kompetensi yang perlu diperkuat.",
+      "Kompetensi mana yang masih perlu kamu perkuat?"
+    ],
+    [
+      "KKA Bab 6",
+      "Basis Data dan Katalog Aset DKV",
+      "SQL Dasar",
+      "Konsep data dan informasi; basis data; jenis basis data; model relasional; tabel referensi/transaksi; pengenalan SQL dan server lokal; pengolahan data dasar.",
+      "Inti: siswa menentukan field katalog (nama aset, kategori, tanggal, lisensi, lokasi file, status); menyusun record; mengelompokkan tabel dan relasi sederhana; mencoba filter/pencarian atau perintah SELECT jika fasilitas mendukung. Hasil: Katalog aset DKV dalam spreadsheet atau aplikasi basis data yang tersedia.",
+      "Field apa yang membuat aset paling mudah ditemukan kembali?"
+    ],
+    [
+      "KKA Bab 3",
+      "Literasi dan Etika Kecerdasan Artifisial",
+      "Etika AI",
+      "Pengenalan pola citra/suara; profesi di bidang AI; keterampilan dan perspektif karier; dampak pemanfaatan AI; regulasi dan etika.",
+      "Inti: kelompok mengamati contoh fitur AI; mengidentifikasi data yang mungkin memengaruhi hasil; mendiskusikan bias representasi, hak pengguna, dan keterbatasan hasil; membuat aturan pemakaian AI untuk tugas DKV. Hasil: Lembar analisis kasus AI dan kesepakatan etika penggunaan AI kelas.",
+      "Kapan penggunaan AI dalam desain harus diungkapkan?"
+    ],
+    [
+      "KKA Bab 4",
+      "Prompt Engineering dan Evaluasi Hasil AI",
+      "Prompt AI",
+      "Prompt engineering; cara kerja AI generatif dalam menghasilkan konten; evaluasi konten; bias AI. Bagian pengembangan sistem AI melalui design thinking dilanjutkan minggu 12.",
+      "Inti: siswa menyusun prompt awal, menguji, mencatat hasil, memperbaiki prompt, lalu membandingkan hasil sebelum/sesudah; verifikasi fakta dan hindari penggunaan materi pribadi tanpa izin. Hasil: Log prompt minimal tiga iterasi dan lembar evaluasi hasil AI.",
+      "Perubahan prompt mana yang paling memperbaiki hasil?"
+    ],
+    [
+      "KKA Bab 4",
+      "Design Thinking untuk Menyelesaikan Brief Desain",
+      "Prototipe",
+      "Design thinking; tahapan empathize, define, ideate, prototype, dan test; perancangan solusi/sistem berbasis kebutuhan.",
+      "Inti: kelompok menggali kebutuhan sasaran, menulis problem statement, membuat beberapa ide, memilih konsep, membuat prototipe poster/storyboard, lalu meminta umpan balik. Hasil: Dokumen proses design thinking dan prototipe komunikasi visual.",
+      "Umpan balik pengguna apa yang mengubah prototipemu?"
+    ],
+    [
+      "KKA Bab 5",
+      "Konsep Multimedia dan Pra-Produksi Konten",
+      "Pra-Produksi",
+      "Konsep multimedia; konten digital; proses produksi konten; perencanaan dan diseminasi. Rincian teknis format/resolusi disesuaikan dengan aplikasi yang tersedia.",
+      "Inti: kelompok memilih brief; menetapkan pesan utama dan target audiens; menyusun naskah/caption, storyboard, daftar kebutuhan visual/audio, spesifikasi format, dan pembagian tugas. Hasil: Proposal pra-produksi, naskah, storyboard, dan daftar kebutuhan aset.",
+      "Apakah storyboardmu sudah cukup jelas untuk dikerjakan orang lain?"
+    ],
+    [
+      "KKA Bab 5",
+      "Hak Cipta, Lisensi, dan Etika Produksi dan Ulangan Harian 2",
+      "UH 2",
+      "Hak cipta dan lisensi digital; Creative Commons; etika produksi konten; keamanan digital dalam berbagi konten.",
+      "Inti: siswa menelusuri contoh lisensi aset; membuat tabel sumber, pemilik, jenis izin, dan atribusi; melakukan audit lisensi terhadap aset yang akan dipakai dalam proyek. Hasil: Daftar sumber/atribusi aset dan hasil audit lisensi proyek.",
+      "Aset mana yang belum jelas lisensinya?"
+    ],
+    [
+      "KKA Bab 5",
+      "Produksi dan Integrasi Konten Multimedia",
+      "Produksi",
+      "Proses pembuatan konten digital; integrasi elemen multimedia; penyuntingan; penambahan teks, gambar, audio/video, dan ekspor.",
+      "Inti: siswa memproduksi karya (misalnya video pendek, motion graphic sederhana, atau konten kampanye multi-format); melakukan penyuntingan; memeriksa keterbacaan, audio, komposisi, dan kelengkapan kredit. Hasil: Draf konten multimedia dan berkas kerja yang tertata.",
+      "Apa kendala teknis terbesar saat produksi?"
+    ],
+    [
+      "KKA Bab 5 • Inf Bab 4–5",
+      "Diseminasi Konten dan Keamanan Publikasi",
+      "Publikasi",
+      "Diseminasi konten; mode publikasi; keamanan digital ketika berbagi; privasi dan pengelolaan informasi.",
+      "Inti: siswa menyiapkan paket ekspor sesuai kanal; mengecek format, ukuran, ejaan, atribusi, dan izin; menyusun caption dan jadwal publikasi; melakukan simulasi publikasi terbatas/tidak publik jika platform mengizinkan. Hasil: Paket publikasi multi-format, caption, dan rencana distribusi.",
+      "Format apa yang paling sesuai untuk tiap platform, dan mengapa?"
+    ],
+    [
+      "Proyek Akhir",
+      "Proyek Akhir, Presentasi, dan Ulangan Praktik",
+      "Ulangan Praktik",
+      "Proyek akhir terintegrasi: kampanye/produk konten digital untuk kebutuhan nyata atau simulasi sekolah/komunitas.",
+      "Inti: kelompok menyelesaikan proyek akhir; setiap siswa menjelaskan kontribusi personal; presentasi/pameran karya; guru dan teman memberi umpan balik; lakukan ulangan praktik melalui pemeriksaan berkas, aset, dan ekspor. Hasil: Portofolio mini berisi brief, data/insight, prototipe, karya final, log AI, atribusi aset, dan refleksi.",
+      "Apa keputusan desain terbaikmu dalam proyek ini?"
+    ],
+    [
+      "Penguatan",
+      "Penguatan Proyek Akhir: Uji Revisi dan Penyempurnaan Portofolio",
+      "Pengayaan",
+      "Menindaklanjuti umpan balik proyek akhir dan melengkapi portofolio.",
+      "Uji ulang karya, perbaiki berdasarkan masukan, dan catat perubahan sebelum–sesudah.",
+      "Perbaikan mana yang paling berdampak?"
+    ],
+    [
+      "Pra-PAS",
+      "Review Terpadu dan Persiapan PAS/UAS",
+      "Pra-UAS",
+      "Meninjau cakupan pertemuan 1–17.",
+      "Kerjakan latihan teori dan simulasi praktik; tandai materi yang belum dikuasai.",
+      "Dua topik apa yang masih perlu kamu pelajari?"
+    ],
+    [
+      "Asesmen Akhir",
+      "Penilaian Akhir Semester (PAS/UAS)",
+      "PAS/UAS",
+      "Evaluasi komprehensif: alur kerja komputasi, sistem dan jaringan, keamanan dan data, basis data, AI, design thinking, multimedia, hak cipta, serta publikasi.",
+      "Ikuti asesmen teori dan praktik. Hasil: Nilai PAS/UAS dan rekap ketercapaian tujuan pembelajaran semester.",
+      "Bagaimana kesiapanmu dibanding awal semester?"
+    ],
+    [
+      "Remedial & Pengayaan",
+      "Remedial, Pengayaan, dan Kurasi Portofolio Digital",
+      "Refleksi",
+      "Perbaikan capaian bagi peserta remedial dan kurasi karya terbaik.",
+      "Lengkapi tugas remedial atau unggah karya terbaik ke portofolio digital.",
+      "Keterampilan apa yang ingin kamu kembangkan berikutnya?"
+    ]
+  ]
+});
+
+
+    /* =========================================================================
+     * 3. STATE & STORAGE HELPERS
+     * ========================================================================= */
+    const STORAGE_KEY_PROGRESS = 'dkv2027_progress_v1';
+    const STORAGE_KEY_SUBJECT = 'dkv2027_active_subject';
+
+    let progressMap = {};
+    try {
+      progressMap = JSON.parse(localStorage.getItem(STORAGE_KEY_PROGRESS) || '{}') || {};
+    } catch (e) {
+      progressMap = {};
+    }
+
+    let activeSubjectId = SUBJECTS[0].id;
+    try {
+      const savedSub = localStorage.getItem(STORAGE_KEY_SUBJECT);
+      if (savedSub && SUBJECTS.some(s => s.id === savedSub)) activeSubjectId = savedSub;
+    } catch (e) {}
+
+    let activeModalWeek = null;
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY_PROGRESS, JSON.stringify(progressMap));
+      } catch (e) {}
+    }
+
+    function getSubject() {
+      return SUBJECTS.find(s => s.id === activeSubjectId) || SUBJECTS[0];
+    }
+
+    function isWeekDone(subjectId, weekNum) {
+      return Boolean(progressMap[subjectId] && progressMap[subjectId][weekNum]);
+    }
+
+    function toggleWeekDone(subjectId, weekNum) {
+      if (!progressMap[subjectId]) progressMap[subjectId] = {};
+      progressMap[subjectId][weekNum] = !progressMap[subjectId][weekNum];
+      saveProgress();
+      renderAll();
+    }
+
+    function buildEnrichedWeeks(subject) {
+      let lessonIdx = 0;
+      return CALENDAR_WEEKS.map(cal => {
+        if (cal.fullHoliday) {
+          return { ...cal, kbm: false, lesson: null };
+        }
+        const raw = subject.lessons[lessonIdx] || ['Pengayaan', 'Materi Pengayaan DKV', '-', 'Pendalaman materi.', 'Latihan mandiri.', 'Refleksi singkat.'];
+        lessonIdx++;
+        return {
+          ...cal,
+          kbm: true,
+          lesson: {
+            unit: raw[0],
+            title: raw[1],
+            code: raw[2],
+            summary: raw[3],
+            practice: raw[4],
+            reflection: raw[5]
+          }
+        };
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+
+    /* =========================================================================
+     * 4. RENDER FUNCTIONS
+     * ========================================================================= */
+    function renderTabs() {
+      const nav = document.getElementById('subjectTabs');
+      nav.innerHTML = SUBJECTS.map(sub => {
+        const active = sub.id === activeSubjectId;
+        return `
+          <button type="button" data-subject-id="${sub.id}"
+            class="px-3.5 py-2.5 text-xs sm:text-sm font-medium whitespace-nowrap border-b-2 transition ${
+              active
+                ? 'border-[#fd8c73] text-[#1f2328] dark:text-white font-semibold'
+                : 'border-transparent text-[#59636e] dark:text-[#8b949e] hover:text-[#1f2328] dark:hover:text-white hover:border-[#d0d7de] dark:hover:border-[#30363d]'
+            }">
+            ${escapeHtml(sub.shortTitle)}
+          </button>`;
+      }).join('');
+
+      nav.querySelectorAll('[data-subject-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeSubjectId = btn.dataset.subjectId;
+          try { localStorage.setItem(STORAGE_KEY_SUBJECT, activeSubjectId); } catch (e) {}
+          renderAll();
+        });
+      });
+    }
+
+    function renderHeaderAndMeta(subject, weeks) {
+      const kbmWeeks = weeks.filter(w => w.kbm);
+      const doneCount = kbmWeeks.filter(w => isWeekDone(subject.id, w.week)).length;
+      const pct = kbmWeeks.length ? Math.round((doneCount / kbmWeeks.length) * 100) : 0;
+      const totalJP = kbmWeeks.length * 4;
+
+      document.getElementById('subjectHeader').innerHTML = `
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+          <div class="space-y-1.5 max-w-3xl">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-300">${escapeHtml(subject.shortTitle)}</span>
+              <span class="px-2.5 py-0.5 text-xs font-medium rounded-full border border-[#d0d7de] dark:border-[#30363d] text-[#59636e] dark:text-[#8b949e]">21 Minggu KBM × 4 JP = ${totalJP} JP</span>
+              <span class="px-2.5 py-0.5 text-xs font-semibold rounded-full holiday-badge">3 Minggu Libur Penuh (Mgg 6, 9, 10)</span>
+            </div>
+            <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">${escapeHtml(subject.title)}</h1>
+            <p class="text-xs sm:text-sm text-[#59636e] dark:text-[#8b949e]">Sumber: ${escapeHtml(subject.source)}</p>
+          </div>
+          <div class="w-full lg:w-72 bg-[#f6f8fa] dark:bg-[#0d1117] border border-[#d0d7de] dark:border-[#30363d] rounded-xl p-4 space-y-2 shrink-0">
+            <div class="flex items-center justify-between text-xs font-semibold">
+              <span>Progres Belajar</span>
+              <span class="font-mono">${doneCount}/${kbmWeeks.length} minggu (${pct}%)</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-[#d0d7de] dark:bg-[#30363d] overflow-hidden">
+              <div class="h-full rounded-full bg-emerald-600 transition-all duration-300" style="width: ${pct}%"></div>
+            </div>
+            <p class="text-[11px] text-[#59636e] dark:text-[#8b949e]">Tersimpan otomatis di localStorage peramban.</p>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('curriculumMeta').innerHTML = `
+        <article class="lg:col-span-6 bg-white dark:bg-[#161b22] border border-[#d0d7de] dark:border-[#30363d] rounded-xl p-5 shadow-sm space-y-2">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-blue-700 dark:text-blue-400">${escapeHtml(subject.cpLabel)}</h2>
+          <p class="text-sm leading-relaxed text-[#1f2328] dark:text-[#e6edf3]">${escapeHtml(subject.cpText)}</p>
+        </article>
+        <article class="lg:col-span-6 bg-white dark:bg-[#161b22] border border-[#d0d7de] dark:border-[#30363d] rounded-xl p-5 shadow-sm space-y-2">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">Tujuan Pembelajaran (TP)</h2>
+          <ul class="space-y-1.5 text-sm">
+            ${subject.tps.map((tp, idx) => `
+              <li class="flex items-start gap-2">
+                <span class="font-mono text-xs font-semibold px-1.5 py-0.5 rounded bg-[#f6f8fa] dark:bg-[#21262d] border border-[#d0d7de] dark:border-[#30363d] shrink-0">TP${idx + 1}</span>
+                <span>${escapeHtml(tp)}</span>
+              </li>`).join('')}
+          </ul>
+        </article>
+      `;
+    }
+
+    function renderWeeks(subject, weeks) {
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      const filter = document.getElementById('statusFilter').value;
+
+      const filtered = weeks.filter(w => {
+        const done = w.kbm && isWeekDone(subject.id, w.week);
+        if (filter === 'kbm' && !w.kbm) return false;
+        if (filter === 'holiday' && !w.fullHoliday) return false;
+        if (filter === 'partial' && !(w.kbm && w.holidays.length > 0)) return false;
+        if (filter === 'done' && !done) return false;
+        if (filter === 'todo' && !(w.kbm && !done)) return false;
+
+        if (!query) return true;
+        const haystack = [
+          `minggu ${w.week}`,
+          w.dates,
+          ...w.holidays,
+          w.lesson ? w.lesson.unit : '',
+          w.lesson ? w.lesson.title : '',
+          w.lesson ? w.lesson.code : '',
+          w.lesson ? w.lesson.summary : '',
+          w.lesson ? w.lesson.practice : ''
+        ].join(' ').toLowerCase();
+        return haystack.includes(query);
+      });
+
+      const grid = document.getElementById('weeksGrid');
+      if (!filtered.length) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white dark:bg-[#161b22] border border-[#d0d7de] dark:border-[#30363d] rounded-xl p-8 text-center text-sm text-[#59636e] dark:text-[#8b949e]">
+            Tidak ada minggu yang cocok dengan filter atau kata kunci pencarian saat ini.
+          </div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(w => {
+        if (w.fullHoliday) {
+          return `
+            <article class="holiday-card border-2 rounded-xl p-4 sm:p-5 flex flex-col justify-between gap-3 shadow-sm print-break">
+              <div class="space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-mono text-xs font-bold px-2.5 py-0.5 rounded-full holiday-badge">Minggu ${w.week} • LIBUR PENUH</span>
+                  <span class="text-xs font-medium text-[#dc2626] dark:text-red-400">${escapeHtml(w.dates)}</span>
+                </div>
+                <h3 class="text-base font-bold text-[#dc2626] dark:text-red-400">Tidak Ada KBM Reguler (0 JP)</h3>
+                <ul class="space-y-1.5">
+                  ${w.holidays.map(h => `
+                    <li class="text-xs font-medium px-2.5 py-1.5 rounded-lg bg-[#dc2626]/10 text-[#b91c1c] dark:text-red-300 border border-[#dc2626]/30">
+                      ${escapeHtml(h)}
+                    </li>`).join('')}
+                </ul>
+              </div>
+              <p class="text-[11px] text-[#b91c1c] dark:text-red-300/90 pt-2 border-t border-[#dc2626]/25">
+                Sesuai Kaldik Provinsi Aceh TP 2026/2027 &amp; SKB 3 Menteri 2027.
+              </p>
+            </article>`;
+        }
+
+        const done = isWeekDone(subject.id, w.week);
+        return `
+          <article class="bg-white dark:bg-[#161b22] border ${done ? 'border-emerald-500/70' : 'border-[#d0d7de] dark:border-[#30363d]'} rounded-xl p-4 sm:p-5 flex flex-col justify-between gap-3.5 shadow-sm hover:shadow-md transition print-break">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="font-mono text-xs font-semibold px-2 py-0.5 rounded-md bg-[#f6f8fa] dark:bg-[#21262d] border border-[#d0d7de] dark:border-[#30363d]">Mgg ${w.week}</span>
+                  <span class="text-xs text-[#59636e] dark:text-[#8b949e]">${escapeHtml(w.dates)}</span>
+                </div>
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300 shrink-0">4 JP</span>
+              </div>
+
+              ${w.holidays.length ? `
+                <div class="space-y-1">
+                  ${w.holidays.map(h => `
+                    <div class="text-[11px] font-semibold px-2.5 py-1 rounded-md holiday-badge">
+                      Tanggal Merah: ${escapeHtml(h)}
+                    </div>`).join('')}
+                </div>` : ''}
+
+              <div class="flex items-center gap-1.5 text-[11px] font-mono text-blue-700 dark:text-blue-400">
+                <span>${escapeHtml(w.lesson.unit)}</span>
+                <span>•</span>
+                <span>${escapeHtml(w.lesson.code)}</span>
+              </div>
+
+              <h3 class="text-sm sm:text-base font-bold leading-snug ${done ? 'line-through decoration-emerald-600/70 opacity-85' : ''}">
+                ${escapeHtml(w.lesson.title)}
+              </h3>
+              <p class="text-xs text-[#59636e] dark:text-[#8b949e] leading-relaxed">
+                ${escapeHtml(w.lesson.summary)}
+              </p>
+            </div>
+
+            <div class="pt-3 border-t border-[#d0d7de] dark:border-[#30363d] flex items-center justify-between gap-2 no-print">
+              <label class="inline-flex items-center gap-2 text-xs font-medium cursor-pointer select-none py-1">
+                <input type="checkbox" data-toggle-week="${w.week}" ${done ? 'checked' : ''} class="w-4 h-4 rounded accent-emerald-600 cursor-pointer">
+                <span>${done ? 'Selesai' : 'Tandai selesai'}</span>
+              </label>
+              <button type="button" data-open-week="${w.week}" class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-[#d0d7de] dark:border-[#30363d] bg-[#f6f8fa] dark:bg-[#21262d] hover:bg-[#eaeef2] dark:hover:bg-[#30363d] transition">
+                Detail Materi
+              </button>
+            </div>
+          </article>`;
+      }).join('');
+
+      grid.querySelectorAll('[data-toggle-week]').forEach(cb => {
+        cb.addEventListener('change', () => {
+          toggleWeekDone(subject.id, Number(cb.dataset.toggleWeek));
+        });
+      });
+
+      grid.querySelectorAll('[data-open-week]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          openWeekModal(Number(btn.dataset.openWeek));
+        });
+      });
+    }
+
+    function openWeekModal(weekNum) {
+      const subject = getSubject();
+      const weeks = buildEnrichedWeeks(subject);
+      const w = weeks.find(item => item.week === weekNum);
+      if (!w || !w.kbm) return;
+
+      activeModalWeek = weekNum;
+      const done = isWeekDone(subject.id, weekNum);
+
+      document.getElementById('modalHeaderMeta').innerHTML = `
+        <div class="flex flex-wrap items-center gap-2 mb-1">
+          <span class="font-mono text-xs font-semibold px-2 py-0.5 rounded bg-[#f6f8fa] dark:bg-[#21262d] border border-[#d0d7de] dark:border-[#30363d]">Minggu ${w.week} • ${escapeHtml(w.dates)}</span>
+          <span class="text-xs font-mono text-blue-700 dark:text-blue-400">${escapeHtml(w.lesson.unit)} (${escapeHtml(w.lesson.code)})</span>
+        </div>
+        <h3 id="modalTitle" class="text-lg font-bold">${escapeHtml(w.lesson.title)}</h3>
+      `;
+
+      document.getElementById('modalBody').innerHTML = `
+        ${w.holidays.length ? `
+          <div class="p-3 rounded-lg holiday-badge text-xs font-semibold">
+            Catatan Kalender Minggu Berjalan: ${w.holidays.map(escapeHtml).join(' | ')}
+          </div>` : ''}
+        <div class="space-y-1.5">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-[#59636e] dark:text-[#8b949e]">Ringkasan Konsep Inti (4 JP)</h4>
+          <p>${escapeHtml(w.lesson.summary)}</p>
+        </div>
+        <div class="p-4 rounded-xl bg-blue-50/80 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-900/60 space-y-1.5">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-blue-700 dark:text-blue-300">Aktivitas Praktik DKV</h4>
+          <p>${escapeHtml(w.lesson.practice)}</p>
+        </div>
+        <div class="p-4 rounded-xl bg-emerald-50/80 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900/60 space-y-1.5">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">Latihan &amp; Refleksi Siswa</h4>
+          <p>${escapeHtml(w.lesson.reflection)}</p>
+        </div>
+      `;
+
+      const toggleBtn = document.getElementById('modalToggleDone');
+      toggleBtn.textContent = done ? 'Batalkan Tanda Selesai' : 'Tandai Minggu Selesai';
+      toggleBtn.className = done
+        ? 'px-4 py-2 rounded-lg text-xs font-semibold border border-[#d0d7de] dark:border-[#30363d] hover:bg-[#eaeef2] dark:hover:bg-[#21262d] transition'
+        : 'px-4 py-2 rounded-lg text-xs font-semibold bg-emerald-600 text-white hover:bg-emerald-700 transition';
+
+      document.getElementById('detailModal').classList.remove('hidden');
+    }
+
+    function closeWeekModal() {
+      document.getElementById('detailModal').classList.add('hidden');
+      activeModalWeek = null;
+    }
+
+    function renderAll() {
+      const subject = getSubject();
+      const weeks = buildEnrichedWeeks(subject);
+      renderTabs();
+      renderHeaderAndMeta(subject, weeks);
+      renderWeeks(subject, weeks);
+    }
+
+    /* =========================================================================
+     * 5. EVENT LISTENERS & INITIALIZATION
+     * ========================================================================= */
+    document.getElementById('btnTheme').addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem('dkv2027_theme', isDark ? 'dark' : 'light'); } catch (e) {}
+    });
+
+    document.getElementById('searchInput').addEventListener('input', renderAll);
+    document.getElementById('statusFilter').addEventListener('change', renderAll);
+    document.getElementById('btnPrint').addEventListener('click', () => window.print());
+
+    document.getElementById('btnExportJson').addEventListener('click', () => {
+      try {
+        const subject = getSubject();
+        const payload = {
+          exportedAt: new Date().toISOString(),
+          semester: 'Genap TP 2026/2027 (Aceh)',
+          subject: subject.title,
+          progress: progressMap[subject.id] || {},
+          weeks: buildEnrichedWeeks(subject)
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `portal-${subject.id}-genap-2027.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('Berkas JSON berhasil diekspor.');
+      } catch (e) {
+        showToast('Gagal mengekspor data JSON.');
+      }
+    });
+
+    document.getElementById('btnCloseModal').addEventListener('click', closeWeekModal);
+    document.getElementById('btnCloseModalFooter').addEventListener('click', closeWeekModal);
+    document.getElementById('detailModal').addEventListener('click', (e) => {
+      if (e.target.id === 'detailModal') closeWeekModal();
+    });
+    document.getElementById('modalToggleDone').addEventListener('click', () => {
+      if (activeModalWeek !== null) {
+        toggleWeekDone(activeSubjectId, activeModalWeek);
+        openWeekModal(activeModalWeek);
+      }
+    });
+
+    document.getElementById('btnResetProgress').addEventListener('click', () => {
+      document.getElementById('confirmModal').classList.remove('hidden');
+    });
+    document.getElementById('btnCancelReset').addEventListener('click', () => {
+      document.getElementById('confirmModal').classList.add('hidden');
+    });
+    document.getElementById('btnConfirmReset').addEventListener('click', () => {
+      delete progressMap[activeSubjectId];
+      saveProgress();
+      document.getElementById('confirmModal').classList.add('hidden');
+      renderAll();
+      showToast('Progres belajar mata pelajaran ini telah direset.');
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
